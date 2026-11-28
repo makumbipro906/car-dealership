@@ -1,0 +1,2 @@
+import { SiteHeader } from "@/components/site-header"
+export default function TermsPage() { return <main className="min-h-screen pt-[76px]"><SiteHeader /><section className="mx-auto max-w-[800px] px-5 py-20"><h1 className="font-serif text-5xl">Terms</h1><p className="mt-6 leading-8 text-[#716977]">This is a demonstration page. Production terms should define inventory availability, inquiry processes, reservations and purchase conditions.</p></section></main> }
