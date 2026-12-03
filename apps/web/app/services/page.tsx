@@ -4,10 +4,10 @@ import { SiteFooter } from "@/components/site-footer"
 import { SiteHeader } from "@/components/site-header"
 
 const steps = [
-  [Search, "Shortlist", "Filter the sample catalogue by make, body style, price and seller-provided location."],
-  [CalendarCheck, "Ask and arrange", "Contact the seller to confirm current availability, viewing times and whether a test drive is possible."],
+  [Search, "Shortlist", "Browse Orchid Motors vehicles by make, body style, price and location."],
+  [CalendarCheck, "Ask and arrange", "Contact Orchid Motors to confirm availability, arrange a viewing and ask about a test drive."],
   [ShieldCheck, "Inspect and verify", "Arrange an independent inspection and review the vehicle’s ownership documents before committing."],
-  [CheckCircle2, "Agree the details", "Confirm the total price, payment recipient, documents and handover terms directly with the seller."],
+  [CheckCircle2, "Agree the details", "Confirm the total price, payment details, documents and handover terms with Orchid Motors in writing."],
 ]
 
 export default function ServicesPage() {
@@ -18,7 +18,7 @@ export default function ServicesPage() {
         <div className="mx-auto max-w-[1280px]">
           <p className="text-xs font-bold uppercase tracking-[0.22em] text-[#dbaedb]">A clear way forward</p>
           <h1 className="mt-4 max-w-3xl font-serif text-5xl leading-tight sm:text-7xl">From first search to handover.</h1>
-          <p className="mt-5 max-w-2xl text-base leading-7 text-white/70">Orchid helps make the steps easier to navigate. You stay in control of every conversation, inspection, payment and decision.</p>
+          <p className="mt-5 max-w-2xl text-base leading-7 text-white/70">Orchid Motors helps make the steps easier to navigate. You stay in control of every conversation, inspection, payment and decision.</p>
         </div>
       </section>
       <section className="mx-auto max-w-[1100px] px-5 py-14 lg:px-8">
@@ -29,8 +29,8 @@ export default function ServicesPage() {
           })}
         </div>
         <div className="mt-6 grid gap-5 rounded-2xl bg-[#eee8ef] p-6 sm:grid-cols-2 sm:p-8">
-          <div className="flex gap-3"><CarFront size={20} className="mt-1 shrink-0 text-[#824882]" /><div><h2 className="font-bold">Trade-in or valuation</h2><p className="mt-2 text-sm leading-6 text-[#716977]">Share your vehicle details to start an enquiry. No automated valuation is provided.</p><Link href="/sell-your-car" className="mt-3 inline-flex items-center gap-2 text-sm font-bold">Tell us about your car <ArrowRight size={15} /></Link></div></div>
-          <div className="flex gap-3"><ShieldCheck size={20} className="mt-1 shrink-0 text-[#824882]" /><div><h2 className="font-bold">Finance and payment questions</h2><p className="mt-2 text-sm leading-6 text-[#716977]">Discuss possible options directly with a provider or seller. No lender approval, payment or finance offer is handled on this site.</p><Link href="/finance" className="mt-3 inline-flex items-center gap-2 text-sm font-bold">Explore finance questions <ArrowRight size={15} /></Link></div></div>
+          <div className="flex gap-3"><CarFront size={20} className="mt-1 shrink-0 text-[#824882]" /><div><h2 className="font-bold">Sell or trade in</h2><p className="mt-2 text-sm leading-6 text-[#716977]">Send Orchid Motors your vehicle details for a private appraisal. No automated valuation or public listing is created.</p><Link href="/sell-your-car" className="mt-3 inline-flex items-center gap-2 text-sm font-bold">Sell your car with us <ArrowRight size={15} /></Link></div></div>
+          <div className="flex gap-3"><ShieldCheck size={20} className="mt-1 shrink-0 text-[#824882]" /><div><h2 className="font-bold">Finance and payment questions</h2><p className="mt-2 text-sm leading-6 text-[#716977]">Discuss finance options with Orchid Motors or a finance provider. No lender approval, payment or finance offer is handled on this site.</p><Link href="/finance" className="mt-3 inline-flex items-center gap-2 text-sm font-bold">Explore finance questions <ArrowRight size={15} /></Link></div></div>
         </div>
       </section>
       <SiteFooter />

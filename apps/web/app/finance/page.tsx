@@ -1,8 +1,17 @@
+import type { Metadata } from "next"
 import { ArrowRight, Banknote, CheckCircle2, CreditCard, ShieldCheck } from "lucide-react"
 import Link from "next/link"
 import { SiteFooter } from "@/components/site-footer"
 import { SiteHeader } from "@/components/site-header"
 import { WhatsAppEnquiryForm } from "@/components/whatsapp-enquiry-form"
+import { FinanceEstimator } from "@/components/finance-estimator"
+
+export const metadata: Metadata = {
+  title: "Car finance & monthly payment estimates",
+  description:
+    "Understand car finance in Uganda: deposit, term, interest and total repayment. Use the illustrative calculator and ask the finance desk about options.",
+  alternates: { canonical: "/finance" },
+}
 
 export default function FinancePage() {
   return (
@@ -12,7 +21,7 @@ export default function FinancePage() {
         <div className="mx-auto max-w-[1280px]">
           <p className="text-xs font-bold uppercase tracking-[0.22em] text-[#dbaedb]">Finance & payment conversations</p>
           <h1 className="mt-4 max-w-3xl font-serif text-5xl leading-tight sm:text-7xl">Understand the full cost before you sign.</h1>
-          <p className="mt-5 max-w-2xl text-base leading-7 text-white/70">Ask about financing and payment arrangements for your next car. This page does not connect to a lender, calculate repayments or approve credit.</p>
+          <p className="mt-5 max-w-2xl text-base leading-7 text-white/70">Ask about financing and payment arrangements for your next car. The estimate below uses only assumptions you enter; this page does not connect to a lender or approve credit.</p>
         </div>
       </section>
 
@@ -37,6 +46,7 @@ export default function FinancePage() {
           <Link href="/guides#payment" className="mt-6 inline-flex items-center gap-2 text-sm font-bold">Read the payment checklist <ArrowRight size={16} /></Link>
         </aside>
         <div>
+          <FinanceEstimator />
           <div className="mb-5">
             <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#824882]">Start a conversation</p>
             <h2 className="mt-2 font-serif text-3xl">Ask about finance options.</h2>

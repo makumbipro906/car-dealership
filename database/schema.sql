@@ -47,6 +47,13 @@ CREATE TABLE IF NOT EXISTS vehicle_categories (
   CHECK (parent_category_id IS NULL OR parent_category_id <> id)
 );
 
+CREATE TABLE IF NOT EXISTS brand_category_assignments (
+  brand_id INTEGER NOT NULL REFERENCES brands(id) ON DELETE CASCADE,
+  category_id INTEGER NOT NULL REFERENCES vehicle_categories(id) ON DELETE CASCADE,
+  created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (brand_id, category_id)
+);
+
 CREATE TABLE IF NOT EXISTS vehicle_fuel_types (
   id INTEGER PRIMARY KEY,
   name TEXT NOT NULL CHECK (length(trim(name)) > 0),
@@ -104,6 +111,7 @@ CREATE TABLE IF NOT EXISTS vehicle_availability_statuses (
 
 CREATE TABLE IF NOT EXISTS vehicles (
   id INTEGER PRIMARY KEY,
+  source_submission_id TEXT UNIQUE REFERENCES vehicle_submissions(id) ON DELETE SET NULL,
   brand_id INTEGER NOT NULL REFERENCES brands(id) ON DELETE RESTRICT,
   primary_category_id INTEGER NOT NULL REFERENCES vehicle_categories(id) ON DELETE RESTRICT,
   availability_status_id INTEGER NOT NULL REFERENCES vehicle_availability_statuses(id) ON DELETE RESTRICT,
@@ -124,6 +132,7 @@ CREATE TABLE IF NOT EXISTS vehicles (
   description TEXT,
   is_featured INTEGER NOT NULL DEFAULT 0 CHECK (is_featured IN (0, 1)),
   is_published INTEGER NOT NULL DEFAULT 0 CHECK (is_published IN (0, 1)),
+  is_sample INTEGER NOT NULL DEFAULT 1 CHECK (is_sample IN (0, 1)),
   listed_at TEXT,
   created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
   updated_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
@@ -213,6 +222,7 @@ CREATE TABLE IF NOT EXISTS vehicle_viewing_requests (
   request_type TEXT,
   preferred_at TEXT,
   message TEXT,
+  user_id TEXT,
   created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
   FOREIGN KEY (status_id, status_scope) REFERENCES workflow_statuses(id, scope) ON DELETE RESTRICT
 );
@@ -227,9 +237,71 @@ CREATE TABLE IF NOT EXISTS trade_in_requests (
   vehicle_year INTEGER CHECK (vehicle_year IS NULL OR vehicle_year BETWEEN 1886 AND 2100),
   mileage_km INTEGER CHECK (mileage_km IS NULL OR mileage_km >= 0),
   condition_notes TEXT,
+  user_id TEXT,
   created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
   updated_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
   FOREIGN KEY (status_id, status_scope) REFERENCES workflow_statuses(id, scope) ON DELETE RESTRICT
+);
+
+CREATE TABLE IF NOT EXISTS vehicle_submissions (
+  id TEXT PRIMARY KEY,
+  owner_id TEXT NOT NULL,
+  intent TEXT NOT NULL CHECK (intent IN ('sell', 'trade')),
+  status TEXT NOT NULL DEFAULT 'pending_review'
+    CHECK (status IN ('pending_review', 'contacted', 'offer_sent', 'seller_accepted',
+      'seller_declined', 'listing_in_progress', 'listed', 'declined')),
+  full_name TEXT NOT NULL CHECK (length(trim(full_name)) > 0),
+  make TEXT NOT NULL CHECK (length(trim(make)) > 0),
+  model TEXT NOT NULL CHECK (length(trim(model)) > 0),
+  year INTEGER NOT NULL CHECK (year BETWEEN 1886 AND 2100),
+  mileage_km INTEGER CHECK (mileage_km IS NULL OR mileage_km >= 0),
+  asking_price_ugx INTEGER CHECK (asking_price_ugx IS NULL OR asking_price_ugx >= 0),
+  condition_notes TEXT NOT NULL,
+  vehicle_details TEXT NOT NULL DEFAULT '{}',
+  desired_vehicle TEXT,
+  contact_email TEXT NOT NULL,
+  contact_phone TEXT NOT NULL,
+  whatsapp_phone TEXT NOT NULL,
+  photo_use_consent INTEGER NOT NULL DEFAULT 0 CHECK (photo_use_consent IN (0, 1)),
+  assigned_to TEXT,
+  offer_price_ugx INTEGER CHECK (offer_price_ugx IS NULL OR offer_price_ugx >= 0),
+  internal_notes TEXT NOT NULL DEFAULT '',
+  seller_message TEXT NOT NULL DEFAULT '',
+  verification_checklist TEXT NOT NULL DEFAULT '{}',
+  created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  updated_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS vehicle_submission_events (
+  id INTEGER PRIMARY KEY,
+  submission_id TEXT NOT NULL REFERENCES vehicle_submissions(id) ON DELETE CASCADE,
+  actor_email TEXT NOT NULL,
+  event_type TEXT NOT NULL,
+  from_status TEXT,
+  to_status TEXT,
+  notes TEXT,
+  metadata TEXT NOT NULL DEFAULT '{}',
+  created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE INDEX IF NOT EXISTS vehicle_submission_events_submission_created_idx
+  ON vehicle_submission_events(submission_id, created_at);
+
+CREATE TABLE IF NOT EXISTS vehicle_submission_images (
+  id INTEGER PRIMARY KEY,
+  submission_id TEXT NOT NULL REFERENCES vehicle_submissions(id) ON DELETE CASCADE,
+  storage_key TEXT NOT NULL UNIQUE,
+  content_type TEXT NOT NULL CHECK (content_type IN ('image/jpeg', 'image/png', 'image/webp')),
+  created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS saved_searches (
+  id INTEGER PRIMARY KEY,
+  user_id TEXT NOT NULL,
+  name TEXT NOT NULL CHECK (length(trim(name)) > 0),
+  query_json TEXT NOT NULL,
+  created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  UNIQUE (user_id, name)
 );
 
 -- user_id is owned by the authentication layer, which is not part of this schema.
@@ -244,6 +316,10 @@ CREATE UNIQUE INDEX IF NOT EXISTS vehicle_images_one_primary_per_vehicle
   ON vehicle_images(vehicle_id)
   WHERE is_primary = 1;
 
+CREATE UNIQUE INDEX IF NOT EXISTS brands_name_unique_idx
+  ON brands(name COLLATE NOCASE);
+CREATE INDEX IF NOT EXISTS brand_category_assignments_category_idx
+  ON brand_category_assignments(category_id, brand_id);
 CREATE INDEX IF NOT EXISTS vehicle_category_assignments_category_idx
   ON vehicle_category_assignments(category_id, vehicle_id);
 CREATE INDEX IF NOT EXISTS vehicle_images_vehicle_order_idx
@@ -264,6 +340,18 @@ CREATE INDEX IF NOT EXISTS vehicle_viewing_requests_status_created_idx
   ON vehicle_viewing_requests(status_scope, status_id, created_at);
 CREATE INDEX IF NOT EXISTS trade_in_requests_status_created_idx
   ON trade_in_requests(status_scope, status_id, created_at);
+CREATE INDEX IF NOT EXISTS vehicle_submissions_owner_created_idx
+  ON vehicle_submissions(owner_id, created_at DESC);
+CREATE INDEX IF NOT EXISTS vehicle_submissions_status_created_idx
+  ON vehicle_submissions(status, created_at DESC);
+CREATE INDEX IF NOT EXISTS vehicle_submission_images_submission_idx
+  ON vehicle_submission_images(submission_id);
+CREATE INDEX IF NOT EXISTS vehicle_viewing_requests_user_created_idx
+  ON vehicle_viewing_requests(user_id, created_at DESC);
+CREATE INDEX IF NOT EXISTS trade_in_requests_user_created_idx
+  ON trade_in_requests(user_id, created_at DESC);
+CREATE INDEX IF NOT EXISTS saved_searches_user_created_idx
+  ON saved_searches(user_id, created_at DESC);
 
 CREATE TRIGGER IF NOT EXISTS vehicles_primary_category_insert
 BEFORE INSERT ON vehicles
@@ -354,4 +442,4 @@ GROUP BY c.id;
 
 COMMIT;
 
-PRAGMA user_version = 2;
+PRAGMA user_version = 8;

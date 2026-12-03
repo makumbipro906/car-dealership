@@ -58,7 +58,51 @@ VALUES
   (43, 'MG', 'mg', 'https://www.google.com/s2/favicons?domain=mg.co.uk&sz=128', 'MG vehicles', 43, 1),
   (44, 'JMC', 'jmc', 'https://www.google.com/s2/favicons?domain=jmcglobal.com&sz=128', 'JMC vehicles', 44, 1),
   (45, 'Sinotruk', 'sinotruk', 'https://www.google.com/s2/favicons?domain=sinotruk.com&sz=128', 'Sinotruk vehicles', 45, 1),
-  (46, 'Shacman', 'shacman', 'https://www.google.com/s2/favicons?domain=shacman.com&sz=128', 'Shacman vehicles', 46, 1);
+  (46, 'Shacman', 'shacman', 'https://www.google.com/s2/favicons?domain=shacman.com&sz=128', 'Shacman vehicles', 46, 1),
+  (47, 'BYD', 'byd', 'https://www.google.com/s2/favicons?domain=byd.com&sz=128', 'BYD vehicles', 47, 1),
+  (48, 'Changan', 'changan', 'https://www.google.com/s2/favicons?domain=changan.com&sz=128', 'Changan vehicles', 48, 1),
+  (49, 'SAIC', 'saic', 'https://www.google.com/s2/favicons?domain=saicmotor.com&sz=128', 'SAIC vehicles', 49, 1),
+  (50, 'Maxus', 'maxus', 'https://www.google.com/s2/favicons?domain=saicmaxus.com&sz=128', 'Maxus vehicles', 50, 1),
+  (51, 'BAIC', 'baic', 'https://www.google.com/s2/favicons?domain=baicglobal.com&sz=128', 'BAIC vehicles', 51, 1),
+  (52, 'Omoda', 'omoda', 'https://www.google.com/s2/favicons?domain=global.chery.com&sz=128', 'Omoda vehicles', 52, 1),
+  (53, 'Jaecoo', 'jaecoo', 'https://www.google.com/s2/favicons?domain=global.chery.com&sz=128', 'Jaecoo vehicles', 53, 1),
+  (54, 'Wuling', 'wuling', 'https://www.google.com/s2/favicons?domain=wuling.com&sz=128', 'Wuling vehicles', 54, 1),
+  (55, 'ZNA', 'zna', 'https://www.google.com/s2/favicons?domain=zna.co&sz=128', 'ZNA vehicles', 55, 1),
+  (56, 'DFSK', 'dfsk', 'https://www.google.com/s2/favicons?domain=dfsk.com&sz=128', 'DFSK vehicles', 56, 1),
+  (57, 'Tesla', 'tesla', 'https://www.google.com/s2/favicons?domain=tesla.com&sz=128', 'Tesla vehicles', 57, 1),
+  (58, 'Skoda', 'skoda', 'https://www.google.com/s2/favicons?domain=skoda-auto.com&sz=128', 'Skoda vehicles', 58, 1),
+  (59, 'Opel', 'opel', 'https://www.google.com/s2/favicons?domain=opel.com&sz=128', 'Opel vehicles', 59, 1),
+  (60, 'Jaguar', 'jaguar', 'https://www.google.com/s2/favicons?domain=jaguar.com&sz=128', 'Jaguar vehicles', 60, 1),
+  (61, 'Genesis', 'genesis', 'https://www.google.com/s2/favicons?domain=genesis.com&sz=128', 'Genesis vehicles', 61, 1),
+  (62, 'RAM', 'ram', 'https://www.google.com/s2/favicons?domain=ramtrucks.com&sz=128', 'RAM vehicles', 62, 1),
+  (63, 'Mahindra', 'mahindra', 'https://www.google.com/s2/favicons?domain=mahindra.com&sz=128', 'Mahindra vehicles', 63, 1),
+  (64, 'KGM / SsangYong', 'kgm-ssangyong', 'https://www.google.com/s2/favicons?domain=kg-mobility.com&sz=128', 'KGM / SsangYong vehicles', 64, 1),
+  (65, 'DAF', 'daf', 'https://www.google.com/s2/favicons?domain=daf.com&sz=128', 'DAF vehicles', 65, 1),
+  (66, 'Iveco', 'iveco', 'https://www.google.com/s2/favicons?domain=iveco.com&sz=128', 'Iveco vehicles', 66, 1),
+  (67, 'UD Trucks', 'ud-trucks', 'https://www.google.com/s2/favicons?domain=udtrucks.com&sz=128', 'UD Trucks vehicles', 67, 1),
+  (68, 'Ashok Leyland', 'ashok-leyland', 'https://www.google.com/s2/favicons?domain=ashokleyland.com&sz=128', 'Ashok Leyland vehicles', 68, 1),
+  (69, 'Renault Trucks', 'renault-trucks', 'https://www.google.com/s2/favicons?domain=renault-trucks.com&sz=128', 'Renault Trucks vehicles', 69, 1),
+  (70, 'Kenworth', 'kenworth', 'https://www.google.com/s2/favicons?domain=kenworth.com&sz=128', 'Kenworth vehicles', 70, 1),
+  (71, 'Freightliner', 'freightliner', 'https://www.google.com/s2/favicons?domain=freightliner.com&sz=128', 'Freightliner vehicles', 71, 1),
+  (72, 'Yutong', 'yutong', 'https://www.google.com/s2/favicons?domain=yutong.com&sz=128', 'Yutong vehicles', 72, 1),
+  (73, 'King Long', 'king-long', 'https://www.google.com/s2/favicons?domain=king-long.com&sz=128', 'King Long vehicles', 73, 1),
+  (74, 'Zhongtong', 'zhongtong', 'https://www.google.com/s2/favicons?domain=zhongtong.com&sz=128', 'Zhongtong vehicles', 74, 1),
+  (75, 'Golden Dragon', 'golden-dragon', 'https://www.google.com/s2/favicons?domain=goldendragonbus.com&sz=128', 'Golden Dragon vehicles', 75, 1),
+  (76, 'Dodge', 'dodge', 'https://www.google.com/s2/favicons?domain=dodge.com&sz=128', 'Dodge vehicles', 76, 1),
+  (77, 'Infiniti', 'infiniti', 'https://www.google.com/s2/favicons?domain=infiniti.com&sz=128', 'Infiniti vehicles', 77, 1),
+  (78, 'Ferrari', 'ferrari', 'https://www.google.com/s2/favicons?domain=ferrari.com&sz=128', 'Ferrari vehicles', 78, 1),
+  (79, 'Lamborghini', 'lamborghini', 'https://www.google.com/s2/favicons?domain=lamborghini.com&sz=128', 'Lamborghini vehicles', 79, 1),
+  (80, 'Maserati', 'maserati', 'https://www.google.com/s2/favicons?domain=maserati.com&sz=128', 'Maserati vehicles', 80, 1),
+  (81, 'Aston Martin', 'aston-martin', 'https://www.google.com/s2/favicons?domain=astonmartin.com&sz=128', 'Aston Martin vehicles', 81, 1),
+  (82, 'Bentley', 'bentley', 'https://www.google.com/s2/favicons?domain=bentleymotors.com&sz=128', 'Bentley vehicles', 82, 1),
+  (83, 'McLaren', 'mclaren', 'https://www.google.com/s2/favicons?domain=mclaren.com&sz=128', 'McLaren vehicles', 83, 1),
+  (84, 'Lotus', 'lotus', 'https://www.google.com/s2/favicons?domain=lotuscars.com&sz=128', 'Lotus vehicles', 84, 1),
+  (85, 'Alpine', 'alpine', 'https://www.google.com/s2/favicons?domain=alpine-cars.co.uk&sz=128', 'Alpine vehicles', 85, 1),
+  (86, 'Range Rover', 'range-rover', 'https://www.google.com/s2/favicons?domain=landrover.com&sz=128', 'Range Rover vehicles', 86, 1),
+  (87, 'Cadillac', 'cadillac', 'https://www.google.com/s2/favicons?domain=cadillac.com&sz=128', 'Cadillac vehicles', 87, 1),
+  (88, 'Lincoln', 'lincoln', 'https://www.google.com/s2/favicons?domain=lincoln.com&sz=128', 'Lincoln vehicles', 88, 1),
+  (89, 'Acura', 'acura', 'https://www.google.com/s2/favicons?domain=acura.com&sz=128', 'Acura vehicles', 89, 1),
+  (90, 'Rolls-Royce', 'rolls-royce', 'https://www.google.com/s2/favicons?domain=rolls-roycemotorcars.com&sz=128', 'Rolls-Royce vehicles', 90, 1);
 
 INSERT OR IGNORE INTO vehicle_categories (id, group_id, name, slug, description, image_url, sort_order, is_primary_type, is_active)
 VALUES
@@ -79,6 +123,23 @@ VALUES
   (15, 2, 'Hybrid', 'hybrid', 'Efficiency without compromise', 'https://images.unsplash.com/photo-1619767886558-efdc259cde1a?auto=format&fit=crop&w=1000&q=85', 15, 0, 1),
   (16, 2, 'Electric Vehicles', 'electric', 'The next era of driving', 'https://images.unsplash.com/photo-1597404294360-feeeda04612e?auto=format&fit=crop&w=1000&q=85', 16, 0, 1),
   (17, 2, 'Commercial Vehicles', 'commercial', 'Purpose-built for business', 'https://images.unsplash.com/photo-1487754180451-c456f719a1fc?auto=format&fit=crop&w=1000&q=85', 17, 0, 1);
+
+INSERT OR IGNORE INTO brand_category_assignments (brand_id, category_id)
+SELECT b.id, c.id
+FROM brands AS b CROSS JOIN vehicle_categories AS c
+WHERE (c.slug = 'suv' AND b.slug IN ('toyota', 'nissan', 'mitsubishi', 'subaru', 'honda', 'mazda', 'suzuki', 'isuzu', 'hyundai', 'kia', 'ford', 'volkswagen', 'bmw', 'mercedes-benz', 'audi', 'lexus', 'land-rover', 'jeep', 'volvo', 'chevrolet', 'renault', 'peugeot', 'porsche', 'byd', 'chery', 'geely', 'mg', 'gwm', 'haval', 'jac', 'jetour', 'dfsk', 'dongfeng', 'changan', 'tesla'))
+   OR (c.slug = 'sedan' AND b.slug IN ('toyota', 'nissan', 'honda', 'mazda', 'subaru', 'mitsubishi', 'suzuki', 'hyundai', 'kia', 'volkswagen', 'mercedes-benz', 'bmw', 'audi', 'lexus', 'volvo', 'peugeot', 'renault', 'ford', 'chevrolet', 'skoda', 'byd', 'tesla', 'chery', 'geely', 'mg', 'citroen', 'fiat', 'opel', 'jaguar', 'porsche', 'genesis'))
+   OR (c.slug = 'hatchback' AND b.slug IN ('toyota', 'suzuki', 'honda', 'mazda', 'nissan', 'subaru', 'mitsubishi', 'hyundai', 'kia', 'volkswagen', 'bmw', 'mercedes-benz', 'audi', 'peugeot', 'renault', 'ford', 'fiat', 'opel', 'citroen', 'mini', 'volvo', 'chevrolet', 'mg', 'byd', 'chery', 'geely'))
+   OR (c.slug = 'pickup' AND b.slug IN ('toyota', 'isuzu', 'ford', 'mitsubishi', 'nissan', 'mazda', 'volkswagen', 'suzuki', 'gwm', 'jac', 'foton', 'dongfeng', 'changan', 'chevrolet', 'ram', 'mahindra', 'tata', 'kgm-ssangyong'))
+   OR (c.slug = 'truck' AND b.slug IN ('isuzu', 'hino', 'fuso', 'mercedes-benz', 'volvo', 'scania', 'man', 'daf', 'iveco', 'ud-trucks', 'tata', 'ashok-leyland', 'faw', 'sinotruk', 'shacman', 'foton', 'dongfeng', 'jac', 'ford', 'renault-trucks', 'kenworth', 'freightliner'))
+   OR (c.slug = 'bus' AND b.slug IN ('toyota', 'isuzu', 'hino', 'fuso', 'mercedes-benz', 'scania', 'volvo', 'man', 'yutong', 'king-long', 'zhongtong', 'golden-dragon', 'foton', 'tata', 'ashok-leyland', 'faw', 'sinotruk', 'dongfeng', 'jac', 'hyundai', 'iveco'))
+   OR (c.slug = 'van' AND b.slug IN ('toyota', 'nissan', 'mitsubishi', 'isuzu', 'mazda', 'honda', 'suzuki', 'hyundai', 'kia', 'mercedes-benz', 'ford', 'volkswagen', 'peugeot', 'renault', 'fiat', 'citroen', 'opel', 'iveco', 'jac', 'foton', 'dongfeng', 'changan', 'dfsk'))
+   OR (c.slug = 'wagon' AND b.slug IN ('toyota', 'subaru', 'nissan', 'mazda', 'honda', 'mitsubishi', 'bmw', 'mercedes-benz', 'audi', 'volkswagen', 'volvo', 'peugeot', 'renault', 'skoda', 'opel'))
+   OR (c.slug = 'mpv' AND b.slug IN ('toyota', 'nissan', 'honda', 'mazda', 'mitsubishi', 'suzuki', 'hyundai', 'kia', 'volkswagen', 'mercedes-benz', 'bmw', 'peugeot', 'renault', 'ford', 'chevrolet', 'byd', 'chery', 'jac', 'geely'))
+   OR (c.slug IN ('coupe', 'sports') AND b.slug IN ('toyota', 'nissan', 'honda', 'mazda', 'subaru', 'mitsubishi', 'bmw', 'mercedes-benz', 'audi', 'porsche', 'ford', 'chevrolet', 'dodge', 'lexus', 'jaguar', 'infiniti', 'ferrari', 'lamborghini', 'maserati', 'aston-martin', 'bentley', 'mclaren', 'lotus', 'alpine'))
+   OR (c.slug = 'convertible' AND b.slug IN ('bmw', 'mercedes-benz', 'audi', 'porsche', 'mazda', 'mini', 'ford', 'chevrolet', 'lexus', 'jaguar', 'ferrari', 'lamborghini', 'bentley', 'aston-martin', 'mclaren', 'maserati', 'fiat'))
+   OR (c.slug = 'luxury' AND b.slug IN ('mercedes-benz', 'bmw', 'lexus', 'audi', 'land-rover', 'range-rover', 'porsche', 'volvo', 'jaguar', 'genesis', 'cadillac', 'lincoln', 'infiniti', 'acura', 'maserati', 'bentley', 'rolls-royce', 'aston-martin', 'ferrari', 'lamborghini', 'mclaren'))
+   OR (c.slug = 'electric' AND b.slug IN ('tesla', 'byd', 'hyundai', 'kia', 'nissan', 'bmw', 'mercedes-benz', 'audi', 'volkswagen', 'volvo', 'porsche', 'mg', 'chery', 'geely', 'jac', 'dongfeng', 'changan', 'gwm', 'renault', 'peugeot', 'toyota', 'lexus'));
 
 INSERT OR IGNORE INTO vehicle_fuel_types (id, name, slug, sort_order, is_active)
 VALUES
@@ -111,7 +172,16 @@ VALUES
 
 INSERT OR IGNORE INTO vehicle_availability_statuses (id, name, slug, is_available, sort_order, is_active)
 VALUES
-  (1, 'Available', 'available', 1, 1, 1);
+  (1, 'Available', 'available', 1, 1, 1),
+  (2, 'Reserved', 'reserved', 0, 2, 1),
+  (3, 'Sold', 'sold', 0, 3, 1);
+
+INSERT OR IGNORE INTO workflow_statuses (scope, name, slug, sort_order, is_terminal)
+VALUES
+  ('viewing', 'Requested', 'requested', 1, 0),
+  ('viewing', 'Confirmed', 'confirmed', 2, 0),
+  ('viewing', 'Completed', 'completed', 3, 1),
+  ('viewing', 'Cancelled', 'cancelled', 4, 1);
 
 INSERT OR IGNORE INTO vehicles (id, brand_id, primary_category_id, availability_status_id, fuel_type_id, transmission_id, condition_id, location_id, slug, model_name, year, price_ugx, mileage_km, engine_capacity_cc, seating_capacity, exterior_color, description, is_featured, is_published)
 VALUES
@@ -176,37 +246,37 @@ SET logo_url = CASE slug
   WHEN 'chevrolet' THEN 'https://cdn.simpleicons.org/chevrolet/000000'
   WHEN 'tata' THEN 'https://cdn.simpleicons.org/tata/000000'
   WHEN 'mg' THEN 'https://cdn.simpleicons.org/mg/000000'
-  WHEN 'isuzu' THEN NULL
-  WHEN 'daihatsu' THEN NULL
-  WHEN 'tank' THEN NULL
-  WHEN 'haval' THEN NULL
-  WHEN 'foton' THEN NULL
-  WHEN 'dongfeng' THEN NULL
-  WHEN 'faw' THEN NULL
-  WHEN 'jac' THEN NULL
-  WHEN 'chery' THEN NULL
-  WHEN 'jmc' THEN NULL
-  WHEN 'sinotruk' THEN NULL
+  WHEN 'isuzu' THEN 'https://www.google.com/s2/favicons?domain=isuzu.com&sz=128'
+  WHEN 'daihatsu' THEN 'https://www.google.com/s2/favicons?domain=daihatsu.com&sz=128'
+  WHEN 'tank' THEN 'https://www.google.com/s2/favicons?domain=tank-global.com&sz=128'
+  WHEN 'haval' THEN 'https://www.google.com/s2/favicons?domain=haval-global.com&sz=128'
+  WHEN 'foton' THEN 'https://www.google.com/s2/favicons?domain=fotonglobal.com&sz=128'
+  WHEN 'dongfeng' THEN 'https://www.google.com/s2/favicons?domain=dfmc.com.cn&sz=128'
+  WHEN 'faw' THEN 'https://www.google.com/s2/favicons?domain=faw.com&sz=128'
+  WHEN 'jac' THEN 'https://www.google.com/s2/favicons?domain=jac.com.cn&sz=128'
+  WHEN 'chery' THEN 'https://www.google.com/s2/favicons?domain=cheryinternational.com&sz=128'
+  WHEN 'jmc' THEN 'https://www.google.com/s2/favicons?domain=jmcglobal.com&sz=128'
+  WHEN 'sinotruk' THEN 'https://www.google.com/s2/favicons?domain=sinotruk.com&sz=128'
   ELSE logo_url
 END;
 
 UPDATE vehicle_categories
 SET image_url = CASE slug
-  WHEN 'suv' THEN 'https://images.pexels.com/photos/29566906/pexels-photo-29566906.jpeg?auto=compress&cs=tinysrgb&w=1200'
-  WHEN 'sedan' THEN 'https://images.pexels.com/photos/18393010/pexels-photo-18393010.jpeg?auto=compress&cs=tinysrgb&w=1200'
-  WHEN 'hatchback' THEN 'https://images.pexels.com/photos/17078606/pexels-photo-17078606.jpeg?auto=compress&cs=tinysrgb&w=1200'
-  WHEN 'pickup' THEN 'https://images.pexels.com/photos/7873720/pexels-photo-7873720.jpeg?auto=compress&cs=tinysrgb&w=1200'
+  WHEN 'suv' THEN 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRGECQBpPtVKsnKO3QG9adOecqCR5sVVmFbAs5kN7Nq4g&s=10'
+  WHEN 'sedan' THEN 'https://thumbs.dreamstime.com/b/side-profile-line-drawing-modern-sedan-car-clean-simple-line-drawing-illustration-modern-sedan-car-viewed-393290980.jpg'
+  WHEN 'hatchback' THEN 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTi9fxJNi7XjyDyHrXUFKcfJL1PWsgyv9QJN6FrQqqmrw&s=10'
+  WHEN 'pickup' THEN 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQY7ZolAIUbFG0SSBjblDFcD5V3aB2uuOXvOMsv0ALs6A&s=10'
   WHEN 'truck' THEN 'https://images.pexels.com/photos/40123480/pexels-photo-40123480.jpeg?auto=compress&cs=tinysrgb&w=1200'
   WHEN 'bus' THEN 'https://images.pexels.com/photos/29586609/pexels-photo-29586609.jpeg?auto=compress&cs=tinysrgb&w=1200'
   WHEN 'van' THEN 'https://images.pexels.com/photos/16789398/pexels-photo-16789398.jpeg?auto=compress&cs=tinysrgb&w=1200'
   WHEN 'coupe' THEN 'https://images.pexels.com/photos/4517072/pexels-photo-4517072.jpeg?auto=compress&cs=tinysrgb&w=1200'
   WHEN 'convertible' THEN 'https://images.pexels.com/photos/40217033/pexels-photo-40217033.jpeg?auto=compress&cs=tinysrgb&w=1200'
-  WHEN 'wagon' THEN 'https://images.pexels.com/photos/16531727/pexels-photo-16531727.jpeg?auto=compress&cs=tinysrgb&w=1200'
+  WHEN 'wagon' THEN 'https://www.shutterstock.com/image-vector/classic-station-wagon-side-view-260nw-2269911067.jpg'
   WHEN 'mpv' THEN 'https://images.pexels.com/photos/24536588/pexels-photo-24536588.jpeg?auto=compress&cs=tinysrgb&w=1200'
-  WHEN 'luxury' THEN 'https://images.pexels.com/photos/19240616/pexels-photo-19240616.jpeg?auto=compress&cs=tinysrgb&w=1200'
+  WHEN 'luxury' THEN 'https://www.drawingforall.net/wp-content/uploads/2018/04/How-to-draw-a-Mercedes-Maybach.jpg'
   WHEN 'sports' THEN 'https://images.pexels.com/photos/17476943/pexels-photo-17476943.jpeg?auto=compress&cs=tinysrgb&w=1200'
-  WHEN '4x4-off-road' THEN 'https://images.pexels.com/photos/37764856/pexels-photo-37764856.jpeg?auto=compress&cs=tinysrgb&w=1200'
-  WHEN 'hybrid' THEN 'https://images.pexels.com/photos/17447894/pexels-photo-17447894.jpeg?auto=compress&cs=tinysrgb&w=1200'
+  WHEN '4x4-off-road' THEN 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQBEIEg4D9Gp3dGuy8Uc7Zq4vW6DK6puo4svvgMiMsIVQ&s=10'
+  WHEN 'hybrid' THEN 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRrxDpJzwFqj3Z03p9Rq0qNRXborxu1QAKEP8xFZJGOag&s=10'
   WHEN 'electric' THEN 'https://images.pexels.com/photos/24376862/pexels-photo-24376862.jpeg?auto=compress&cs=tinysrgb&w=1200'
   WHEN 'commercial' THEN 'https://images.pexels.com/photos/6407553/pexels-photo-6407553.jpeg?auto=compress&cs=tinysrgb&w=1200'
   ELSE image_url

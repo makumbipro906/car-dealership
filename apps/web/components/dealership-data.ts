@@ -27,16 +27,20 @@ export type Vehicle = {
   year: number
   price: number
   mileage: string
+  mileageKm?: number
   fuel: string
   transmission: string
+  drivetrain?: string
   category: string
   image: string
+  gallery?: string[]
   badge?: string
   location?: string
   condition?: "New" | "Foreign used" | "Locally used"
   engineCapacityCc?: number
   seatingCapacity?: number
   exteriorColor?: string
+  specifications?: Record<string, string | number | boolean>
   description?: string
 }
 
@@ -238,22 +242,22 @@ export const vehicles: Vehicle[] = [
 ]
 
 export const vehicleCategories: VehicleCategory[] = [
-  { name: "SUVs", slug: "suv", description: "Versatile comfort for every road", image: "https://images.pexels.com/photos/29566906/pexels-photo-29566906.jpeg?auto=compress&cs=tinysrgb&w=1200", kind: "body", sortOrder: 1, isActive: true },
-  { name: "Sedans", slug: "sedan", description: "Refined everyday travel", image: "https://images.pexels.com/photos/18393010/pexels-photo-18393010.jpeg?auto=compress&cs=tinysrgb&w=1200", kind: "body", sortOrder: 2, isActive: true },
-  { name: "Hatchbacks", slug: "hatchback", description: "Smart, compact and agile", image: "https://images.pexels.com/photos/17078606/pexels-photo-17078606.jpeg?auto=compress&cs=tinysrgb&w=1200", kind: "body", sortOrder: 3, isActive: true },
-  { name: "Pickups", slug: "pickup", description: "Built for work and adventure", image: "https://images.pexels.com/photos/7873720/pexels-photo-7873720.jpeg?auto=compress&cs=tinysrgb&w=1200", kind: "body", sortOrder: 4, isActive: true },
+  { name: "SUVs", slug: "suv", description: "Versatile comfort for every road", image: "https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?auto=format&fit=crop&w=1200&q=80", kind: "body", sortOrder: 1, isActive: true },
+  { name: "Sedans", slug: "sedan", description: "Refined everyday travel", image: "https://images.unsplash.com/photo-1555215695-3004980ad54e?auto=format&fit=crop&w=1200&q=80", kind: "body", sortOrder: 2, isActive: true },
+  { name: "Hatchbacks", slug: "hatchback", description: "Smart, compact and agile", image: "https://images.unsplash.com/photo-1541899481282-d53bffe3c35d?auto=format&fit=crop&w=1200&q=80", kind: "body", sortOrder: 3, isActive: true },
+  { name: "Pickups", slug: "pickup", description: "Built for work and adventure", image: "https://images.unsplash.com/photo-1559416523-140ddc3d238c?auto=format&fit=crop&w=1200&q=80", kind: "body", sortOrder: 4, isActive: true },
   { name: "Trucks", slug: "truck", description: "Heavy-duty capability", image: "https://images.pexels.com/photos/40123480/pexels-photo-40123480.jpeg?auto=compress&cs=tinysrgb&w=1200", kind: "body", sortOrder: 5, isActive: true },
-  { name: "Buses", slug: "bus", description: "Comfort for larger journeys", image: "https://images.pexels.com/photos/29586609/pexels-photo-29586609.jpeg?auto=compress&cs=tinysrgb&w=1200", kind: "body", sortOrder: 6, isActive: true },
-  { name: "Vans", slug: "van", description: "Space for people and cargo", image: "https://images.pexels.com/photos/16789398/pexels-photo-16789398.jpeg?auto=compress&cs=tinysrgb&w=1200", kind: "body", sortOrder: 7, isActive: true },
-  { name: "Coupes", slug: "coupe", description: "Striking performance design", image: "https://images.pexels.com/photos/4517072/pexels-photo-4517072.jpeg?auto=compress&cs=tinysrgb&w=1200", kind: "body", sortOrder: 8, isActive: true },
-  { name: "Convertibles", slug: "convertible", description: "Open-air motoring", image: "https://images.pexels.com/photos/40217033/pexels-photo-40217033.jpeg?auto=compress&cs=tinysrgb&w=1200", kind: "body", sortOrder: 9, isActive: true },
-  { name: "Wagons / Estates", slug: "wagon", description: "Versatility with elegance", image: "https://images.pexels.com/photos/16531727/pexels-photo-16531727.jpeg?auto=compress&cs=tinysrgb&w=1200", kind: "body", sortOrder: 10, isActive: true },
-  { name: "MPVs / Minivans", slug: "mpv", description: "Flexible family transport", image: "https://images.pexels.com/photos/24536588/pexels-photo-24536588.jpeg?auto=compress&cs=tinysrgb&w=1200", kind: "body", sortOrder: 11, isActive: true },
-  { name: "Luxury", slug: "luxury", description: "Exceptional comfort and craft", image: "https://images.pexels.com/photos/19240616/pexels-photo-19240616.jpeg?auto=compress&cs=tinysrgb&w=1200", kind: "collection", sortOrder: 12, isActive: true },
-  { name: "Sports Cars", slug: "sports", description: "Performance with personality", image: "https://images.pexels.com/photos/17476943/pexels-photo-17476943.jpeg?auto=compress&cs=tinysrgb&w=1200", kind: "collection", sortOrder: 13, isActive: true },
-  { name: "4x4 / Off-road", slug: "4x4-off-road", description: "Capability beyond the tarmac", image: "https://images.pexels.com/photos/37764856/pexels-photo-37764856.jpeg?auto=compress&cs=tinysrgb&w=1200", kind: "collection", sortOrder: 14, isActive: true },
-  { name: "Hybrid", slug: "hybrid", description: "Efficiency without compromise", image: "https://images.pexels.com/photos/17447894/pexels-photo-17447894.jpeg?auto=compress&cs=tinysrgb&w=1200", kind: "collection", sortOrder: 15, isActive: true },
-  { name: "Electric Vehicles", slug: "electric", description: "The next era of driving", image: "https://images.pexels.com/photos/24376862/pexels-photo-24376862.jpeg?auto=compress&cs=tinysrgb&w=1200", kind: "collection", sortOrder: 16, isActive: true },
+  { name: "Buses", slug: "bus", description: "Comfort for larger journeys", image: "https://images.unsplash.com/photo-1570125909232-eb263c188f7e?auto=format&fit=crop&w=1200&q=80", kind: "body", sortOrder: 6, isActive: true },
+  { name: "Vans", slug: "van", description: "Space for people and cargo", image: "https://images.pexels.com/photos/4620555/pexels-photo-4620555.jpeg?auto=compress&cs=tinysrgb&w=1200", kind: "body", sortOrder: 7, isActive: true },
+  { name: "Coupes", slug: "coupe", description: "Striking performance design", image: "https://images.unsplash.com/photo-1503736334956-4c8f8e92946d?auto=format&fit=crop&w=1200&q=80", kind: "body", sortOrder: 8, isActive: true },
+  { name: "Convertibles", slug: "convertible", description: "Open-air motoring", image: "https://images.unsplash.com/photo-1552519507-da3b142c6e3d?auto=format&fit=crop&w=1200&q=80", kind: "body", sortOrder: 9, isActive: true },
+  { name: "Wagons / Estates", slug: "wagon", description: "Versatility with elegance", image: "https://images.unsplash.com/photo-1568605117036-5fe5e7bab0b7?auto=format&fit=crop&w=1200&q=80", kind: "body", sortOrder: 10, isActive: true },
+  { name: "MPVs / Minivans", slug: "mpv", description: "Flexible family transport", image: "https://images.unsplash.com/photo-1565043589221-1a6fd9ae45c7?auto=format&fit=crop&w=1200&q=80", kind: "body", sortOrder: 11, isActive: true },
+  { name: "Luxury", slug: "luxury", description: "Exceptional comfort and craft", image: "https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?auto=format&fit=crop&w=1200&q=80", kind: "collection", sortOrder: 12, isActive: true },
+  { name: "Sports Cars", slug: "sports", description: "Performance with personality", image: "https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=1200&q=80", kind: "collection", sortOrder: 13, isActive: true },
+  { name: "4x4 / Off-road", slug: "4x4-off-road", description: "Capability beyond the tarmac", image: "https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?auto=format&fit=crop&w=1200&q=80", kind: "collection", sortOrder: 14, isActive: true },
+  { name: "Hybrid", slug: "hybrid", description: "Efficiency without compromise", image: "https://images.unsplash.com/photo-1617469767053-d3b523a0b982?auto=format&fit=crop&w=1200&q=80", kind: "collection", sortOrder: 15, isActive: true },
+  { name: "Electric Vehicles", slug: "electric", description: "The next era of driving", image: "https://images.unsplash.com/photo-1571127236794-81c0bbfe1ce3?auto=format&fit=crop&w=1200&q=80", kind: "collection", sortOrder: 16, isActive: true },
   { name: "Commercial Vehicles", slug: "commercial", description: "Purpose-built for business", image: "https://images.pexels.com/photos/6407553/pexels-photo-6407553.jpeg?auto=compress&cs=tinysrgb&w=1200", kind: "collection", sortOrder: 17, isActive: true },
 ]
 
@@ -265,6 +269,12 @@ const brandNames = [
   "Hyundai", "Kia", "Ford", "Chevrolet", "Tata",
   "Tank", "GWM", "Haval", "Jetour", "Foton", "Dongfeng", "FAW",
   "JAC", "Chery", "Geely", "MG", "JMC", "Sinotruk", "Shacman",
+  "BYD", "Changan", "SAIC", "Maxus", "BAIC", "Omoda", "Jaecoo", "Wuling", "ZNA",
+  "DFSK", "Tesla", "Skoda", "Opel", "Jaguar", "Genesis", "RAM", "Mahindra",
+  "KGM / SsangYong", "DAF", "Iveco", "UD Trucks", "Ashok Leyland", "Renault Trucks",
+  "Kenworth", "Freightliner", "Yutong", "King Long", "Zhongtong", "Golden Dragon",
+  "Dodge", "Infiniti", "Ferrari", "Lamborghini", "Maserati", "Aston Martin", "Bentley",
+  "McLaren", "Lotus", "Alpine", "Range Rover", "Cadillac", "Lincoln", "Acura", "Rolls-Royce",
 ]
 
 const brandDomains: Record<string, string> = {
@@ -320,6 +330,41 @@ const brandDomains: Record<string, string> = {
   Jaecoo: "global.chery.com",
   Wuling: "wuling.com",
   ZNA: "zna.co",
+  DFSK: "dfsk.com",
+  Tesla: "tesla.com",
+  Skoda: "skoda-auto.com",
+  Opel: "opel.com",
+  Jaguar: "jaguar.com",
+  Genesis: "genesis.com",
+  RAM: "ramtrucks.com",
+  Mahindra: "mahindra.com",
+  "KGM / SsangYong": "kg-mobility.com",
+  DAF: "daf.com",
+  Iveco: "iveco.com",
+  "UD Trucks": "udtrucks.com",
+  "Ashok Leyland": "ashokleyland.com",
+  "Renault Trucks": "renault-trucks.com",
+  Kenworth: "kenworth.com",
+  Freightliner: "freightliner.com",
+  Yutong: "yutong.com",
+  "King Long": "king-long.com",
+  Zhongtong: "zhongtong.com",
+  "Golden Dragon": "goldendragonbus.com",
+  Dodge: "dodge.com",
+  Infiniti: "infiniti.com",
+  Ferrari: "ferrari.com",
+  Lamborghini: "lamborghini.com",
+  Maserati: "maserati.com",
+  "Aston Martin": "astonmartin.com",
+  Bentley: "bentleymotors.com",
+  McLaren: "mclaren.com",
+  Lotus: "lotuscars.com",
+  Alpine: "alpine-cars.co.uk",
+  "Range Rover": "landrover.com",
+  Cadillac: "cadillac.com",
+  Lincoln: "lincoln.com",
+  Acura: "acura.com",
+  "Rolls-Royce": "rolls-roycemotorcars.com",
   JMC: "jmcglobal.com",
   Sinotruk: "sinotruk.com",
   Shacman: "shacman.com",
@@ -353,28 +398,13 @@ const simpleIconSlugs: Record<string, string> = {
   MG: "mg",
 }
 
-const verifiedFaviconFallbacks = new Set([
-  "Mercedes-Benz",
-  "Lexus",
-  "Land Rover",
-  "Fuso",
-  "Hino",
-  "Citroen",
-  "GWM",
-  "Jetour",
-  "Geely",
-  "Shacman",
-])
-
 export const brands: Brand[] = brandNames.map((name, index) => ({
   id: index + 1,
   name,
   slug: name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, ""),
   logoUrl: simpleIconSlugs[name]
     ? `https://cdn.simpleicons.org/${simpleIconSlugs[name]}/000000`
-    : verifiedFaviconFallbacks.has(name)
-      ? `https://www.google.com/s2/favicons?domain=${brandDomains[name]}&sz=128`
-      : undefined,
+    : `https://www.google.com/s2/favicons?domain=${brandDomains[name]}&sz=128`,
   description: `${name} vehicles`,
   sortOrder: index + 1,
   isActive: true,

@@ -7,13 +7,19 @@
     "dev": "turbo dev",
     "lint": "turbo lint",
     "format": "turbo format",
-    "typecheck": "turbo typecheck"
+    "typecheck": "turbo typecheck",
+    "test": "npm run test --workspace=web",
+    "db:validate": "node scripts/prisma-cli.mjs validate",
+    "db:generate": "node scripts/prisma-cli.mjs generate",
+    "db:migrate:status": "node scripts/prisma-cli.mjs migrate status",
+    "db:migrate:deploy": "node scripts/prisma-cli.mjs migrate deploy"
   },
   "devDependencies": {
     "@workspace/eslint-config": "*",
     "@workspace/typescript-config": "*",
     "prettier": "^3.10.1",
     "prettier-plugin-tailwindcss": "^0.8.1",
+    "prisma": "^6.19.0",
     "turbo": "^2.11.11",
     "typescript": "^5"
   },
@@ -24,5 +30,8 @@
   "workspaces": [
     "apps/*",
     "packages/*"
-  ]
+  ],
+  "dependencies": {
+    "postgres": "^4.1.1"
+  }
 }

@@ -27,6 +27,9 @@ dist
 # misc
 .DS_Store
 *.pem
+database/private-uploads/
+database/dealership.sqlite-shm
+database/dealership.sqlite-wal
 
 # debug
 npm-debug.log*
@@ -36,6 +39,7 @@ yarn-error.log*
 
 # env files (can opt-in for committing if needed)
 .env*
+!.env.example
 
 # vercel
 .vercel

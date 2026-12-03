@@ -1,0 +1,433 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+model Brand {
+  id                   Int                       @id @default(autoincrement())
+  name                 String
+  slug                 String                    @unique
+  logo_url             String?
+  banner_url           String?
+  description          String?
+  sort_order           Int                       @default(0)
+  is_active            Int                       @default(1)
+  created_at           String                    @default(dbgenerated("CURRENT_TIMESTAMP::text"))
+  updated_at           String                    @default(dbgenerated("CURRENT_TIMESTAMP::text"))
+  category_assignments BrandCategoryAssignment[]
+  vehicles             Vehicle[]
+
+  @@map("brands")
+}
+
+model VehicleCategoryGroup {
+  id          Int               @id @default(autoincrement())
+  name        String
+  slug        String            @unique
+  description String?
+  sort_order  Int               @default(0)
+  is_active   Int               @default(1)
+  created_at  String            @default(dbgenerated("CURRENT_TIMESTAMP::text"))
+  updated_at  String            @default(dbgenerated("CURRENT_TIMESTAMP::text"))
+  categories  VehicleCategory[]
+
+  @@map("vehicle_category_groups")
+}
+
+model VehicleCategory {
+  id                  Int                         @id @default(autoincrement())
+  group_id            Int
+  parent_category_id  Int?
+  name                String
+  slug                String                      @unique
+  description         String?
+  image_url           String?
+  icon                String?
+  sort_order          Int                         @default(0)
+  is_primary_type     Int                         @default(0)
+  is_active           Int                         @default(1)
+  created_at          String                      @default(dbgenerated("CURRENT_TIMESTAMP::text"))
+  updated_at          String                      @default(dbgenerated("CURRENT_TIMESTAMP::text"))
+  group               VehicleCategoryGroup        @relation(fields: [group_id], references: [id], onDelete: Restrict)
+  parent              VehicleCategory?            @relation("CategoryTree", fields: [parent_category_id], references: [id], onDelete: SetNull)
+  children            VehicleCategory[]           @relation("CategoryTree")
+  brand_assignments   BrandCategoryAssignment[]
+  primary_vehicles    Vehicle[]                   @relation("PrimaryVehicleCategory")
+  vehicle_assignments VehicleCategoryAssignment[]
+
+  @@map("vehicle_categories")
+}
+
+model BrandCategoryAssignment {
+  brand_id    Int
+  category_id Int
+  created_at  String          @default(dbgenerated("CURRENT_TIMESTAMP::text"))
+  brand       Brand           @relation(fields: [brand_id], references: [id], onDelete: Cascade)
+  category    VehicleCategory @relation(fields: [category_id], references: [id], onDelete: Cascade)
+
+  @@id([brand_id, category_id])
+  @@map("brand_category_assignments")
+}
+
+model VehicleFuelType {
+  id         Int       @id @default(autoincrement())
+  name       String
+  slug       String    @unique
+  sort_order Int       @default(0)
+  is_active  Int       @default(1)
+  created_at String    @default(dbgenerated("CURRENT_TIMESTAMP::text"))
+  vehicles   Vehicle[]
+
+  @@map("vehicle_fuel_types")
+}
+
+model VehicleTransmission {
+  id         Int       @id @default(autoincrement())
+  name       String
+  slug       String    @unique
+  sort_order Int       @default(0)
+  is_active  Int       @default(1)
+  created_at String    @default(dbgenerated("CURRENT_TIMESTAMP::text"))
+  vehicles   Vehicle[]
+
+  @@map("vehicle_transmissions")
+}
+
+model VehicleDrivetrain {
+  id         Int       @id @default(autoincrement())
+  name       String
+  slug       String    @unique
+  sort_order Int       @default(0)
+  is_active  Int       @default(1)
+  created_at String    @default(dbgenerated("CURRENT_TIMESTAMP::text"))
+  vehicles   Vehicle[]
+
+  @@map("vehicle_drivetrains")
+}
+
+model VehicleCondition {
+  id         Int       @id @default(autoincrement())
+  name       String
+  slug       String    @unique
+  sort_order Int       @default(0)
+  is_active  Int       @default(1)
+  created_at String    @default(dbgenerated("CURRENT_TIMESTAMP::text"))
+  vehicles   Vehicle[]
+
+  @@map("vehicle_conditions")
+}
+
+model VehicleLocation {
+  id           Int       @id @default(autoincrement())
+  district     String
+  region       String
+  country_code String    @default("UG")
+  created_at   String    @default(dbgenerated("CURRENT_TIMESTAMP::text"))
+  vehicles     Vehicle[]
+
+  @@unique([district, region])
+  @@map("vehicle_locations")
+}
+
+model VehicleAvailabilityStatus {
+  id           Int       @id @default(autoincrement())
+  name         String
+  slug         String    @unique
+  is_available Int       @default(0)
+  sort_order   Int       @default(0)
+  is_active    Int       @default(1)
+  created_at   String    @default(dbgenerated("CURRENT_TIMESTAMP::text"))
+  vehicles     Vehicle[]
+
+  @@map("vehicle_availability_statuses")
+}
+
+model Vehicle {
+  id                     Int                         @id @default(autoincrement())
+  brand_id               Int
+  primary_category_id    Int
+  availability_status_id Int
+  fuel_type_id           Int?
+  transmission_id        Int?
+  drivetrain_id          Int?
+  condition_id           Int?
+  location_id            Int?
+  slug                   String?                     @unique
+  model_name             String
+  trim                   String?
+  year                   Int
+  price_ugx              Int
+  mileage_km             Int?
+  engine_capacity_cc     Int?
+  seating_capacity       Int?
+  exterior_color         String?
+  description            String?
+  is_featured            Int                         @default(0)
+  is_published           Int                         @default(0)
+  is_sample              Int                         @default(1)
+  listed_at              String?
+  source_submission_id   String?                     @unique
+  created_at             String                      @default(dbgenerated("CURRENT_TIMESTAMP::text"))
+  updated_at             String                      @default(dbgenerated("CURRENT_TIMESTAMP::text"))
+  brand                  Brand                       @relation(fields: [brand_id], references: [id], onDelete: Restrict)
+  primary_category       VehicleCategory             @relation("PrimaryVehicleCategory", fields: [primary_category_id], references: [id], onDelete: Restrict)
+  availability_status    VehicleAvailabilityStatus   @relation(fields: [availability_status_id], references: [id], onDelete: Restrict)
+  fuel_type              VehicleFuelType?            @relation(fields: [fuel_type_id], references: [id], onDelete: Restrict)
+  transmission           VehicleTransmission?        @relation(fields: [transmission_id], references: [id], onDelete: Restrict)
+  drivetrain             VehicleDrivetrain?          @relation(fields: [drivetrain_id], references: [id], onDelete: Restrict)
+  condition              VehicleCondition?           @relation(fields: [condition_id], references: [id], onDelete: Restrict)
+  location               VehicleLocation?            @relation(fields: [location_id], references: [id], onDelete: SetNull)
+  category_assignments   VehicleCategoryAssignment[]
+  images                 VehicleImage[]
+  specifications         VehicleSpecification[]
+  customer_inquiries     CustomerInquiry[]
+  viewing_requests       VehicleViewingRequest[]
+  favorites              VehicleFavorite[]
+  source_submission      VehicleSubmission?          @relation(fields: [source_submission_id], references: [id], onDelete: SetNull)
+
+  @@map("vehicles")
+}
+
+model VehicleCategoryAssignment {
+  vehicle_id  Int
+  category_id Int
+  created_at  String          @default(dbgenerated("CURRENT_TIMESTAMP::text"))
+  vehicle     Vehicle         @relation(fields: [vehicle_id], references: [id], onDelete: Cascade)
+  category    VehicleCategory @relation(fields: [category_id], references: [id], onDelete: Restrict)
+
+  @@id([vehicle_id, category_id])
+  @@map("vehicle_category_assignments")
+}
+
+model VehicleImage {
+  id         Int     @id @default(autoincrement())
+  vehicle_id Int
+  image_url  String
+  alt_text   String?
+  sort_order Int     @default(0)
+  is_primary Int     @default(0)
+  created_at String  @default(dbgenerated("CURRENT_TIMESTAMP::text"))
+  vehicle    Vehicle @relation(fields: [vehicle_id], references: [id], onDelete: Cascade)
+
+  @@map("vehicle_images")
+}
+
+model VehicleSpecificationDefinition {
+  id             Int                    @id @default(autoincrement())
+  name           String
+  slug           String                 @unique
+  unit           String?
+  value_type     String?
+  sort_order     Int                    @default(0)
+  is_filterable  Int                    @default(0)
+  is_active      Int                    @default(1)
+  created_at     String                 @default(dbgenerated("CURRENT_TIMESTAMP::text"))
+  specifications VehicleSpecification[]
+
+  @@map("vehicle_specification_definitions")
+}
+
+model VehicleSpecification {
+  vehicle_id       Int
+  specification_id Int
+  value_text       String?
+  value_numeric    Float?
+  vehicle          Vehicle                        @relation(fields: [vehicle_id], references: [id], onDelete: Cascade)
+  definition       VehicleSpecificationDefinition @relation(fields: [specification_id], references: [id], onDelete: Restrict)
+
+  @@id([vehicle_id, specification_id])
+  @@map("vehicle_specifications")
+}
+
+model Customer {
+  id                Int                     @id @default(autoincrement())
+  name              String
+  email             String?
+  phone             String?
+  created_at        String                  @default(dbgenerated("CURRENT_TIMESTAMP::text"))
+  updated_at        String                  @default(dbgenerated("CURRENT_TIMESTAMP::text"))
+  inquiries         CustomerInquiry[]
+  viewing_requests  VehicleViewingRequest[]
+  trade_in_requests TradeInRequest[]
+
+  @@map("customers")
+}
+
+model WorkflowStatus {
+  id                Int                     @id @default(autoincrement())
+  scope             String
+  name              String
+  slug              String
+  sort_order        Int                     @default(0)
+  is_terminal       Int                     @default(0)
+  is_active         Int                     @default(1)
+  created_at        String                  @default(dbgenerated("CURRENT_TIMESTAMP::text"))
+  inquiries         CustomerInquiry[]
+  viewing_requests  VehicleViewingRequest[]
+  trade_in_requests TradeInRequest[]
+
+  @@unique([scope, slug])
+  @@unique([id, scope])
+  @@map("workflow_statuses")
+}
+
+model CustomerInquiry {
+  id           Int            @id @default(autoincrement())
+  customer_id  Int
+  vehicle_id   Int?
+  status_id    Int
+  status_scope String
+  inquiry_type String?
+  message      String?
+  created_at   String         @default(dbgenerated("CURRENT_TIMESTAMP::text"))
+  customer     Customer       @relation(fields: [customer_id], references: [id], onDelete: Restrict)
+  vehicle      Vehicle?       @relation(fields: [vehicle_id], references: [id], onDelete: SetNull)
+  status       WorkflowStatus @relation(fields: [status_id, status_scope], references: [id, scope], onDelete: Restrict)
+
+  @@map("customer_inquiries")
+}
+
+model VehicleViewingRequest {
+  id           Int            @id @default(autoincrement())
+  customer_id  Int
+  vehicle_id   Int
+  status_id    Int
+  status_scope String
+  request_type String?
+  preferred_at String?
+  message      String?
+  user_id      String?
+  created_at   String         @default(dbgenerated("CURRENT_TIMESTAMP::text"))
+  customer     Customer       @relation(fields: [customer_id], references: [id], onDelete: Restrict)
+  vehicle      Vehicle        @relation(fields: [vehicle_id], references: [id], onDelete: Restrict)
+  status       WorkflowStatus @relation(fields: [status_id, status_scope], references: [id, scope], onDelete: Restrict)
+
+  @@map("vehicle_viewing_requests")
+}
+
+model TradeInRequest {
+  id              Int            @id @default(autoincrement())
+  customer_id     Int
+  status_id       Int
+  status_scope    String
+  vehicle_make    String
+  vehicle_model   String
+  vehicle_year    Int?
+  mileage_km      Int?
+  condition_notes String?
+  user_id         String?
+  created_at      String         @default(dbgenerated("CURRENT_TIMESTAMP::text"))
+  updated_at      String         @default(dbgenerated("CURRENT_TIMESTAMP::text"))
+  customer        Customer       @relation(fields: [customer_id], references: [id], onDelete: Restrict)
+  status          WorkflowStatus @relation(fields: [status_id, status_scope], references: [id, scope], onDelete: Restrict)
+
+  @@map("trade_in_requests")
+}
+
+model VehicleSubmission {
+  id                    String                   @id
+  owner_id              String
+  intent                String
+  status                String                   @default("pending_review")
+  full_name             String
+  make                  String
+  model                 String
+  year                  Int
+  mileage_km            Int?
+  asking_price_ugx      Int?
+  condition_notes       String
+  vehicle_details       Json                     @default("{}") @db.JsonB
+  desired_vehicle       String?
+  contact_email         String
+  contact_phone         String
+  whatsapp_phone        String
+  photo_use_consent     Boolean                  @default(false)
+  assigned_to           String?
+  offer_price_ugx       Int?
+  internal_notes        String                   @default("")
+  seller_message        String                   @default("")
+  verification_checklist Json                    @default("{}") @db.JsonB
+  created_at            String                   @default(dbgenerated("CURRENT_TIMESTAMP::text"))
+  updated_at            String                   @default(dbgenerated("CURRENT_TIMESTAMP::text"))
+  images                VehicleSubmissionImage[]
+  events                VehicleSubmissionEvent[]
+  source_listing        Vehicle?
+
+  @@map("vehicle_submissions")
+}
+
+model VehicleSubmissionEvent {
+  id            BigInt            @id @default(autoincrement())
+  submission_id String
+  actor_email   String
+  event_type    String
+  from_status   String?
+  to_status     String?
+  notes         String?
+  metadata      Json              @default("{}") @db.JsonB
+  created_at    String            @default(dbgenerated("CURRENT_TIMESTAMP::text"))
+  submission    VehicleSubmission @relation(fields: [submission_id], references: [id], onDelete: Cascade)
+
+  @@index([submission_id, created_at])
+  @@map("vehicle_submission_events")
+}
+
+model VehicleSubmissionImage {
+  id            Int               @id @default(autoincrement())
+  submission_id String
+  storage_key   String            @unique
+  content_type  String
+  created_at    String            @default(dbgenerated("CURRENT_TIMESTAMP::text"))
+  submission    VehicleSubmission @relation(fields: [submission_id], references: [id], onDelete: Cascade)
+
+  @@map("vehicle_submission_images")
+}
+
+model SavedSearch {
+  id         Int    @id @default(autoincrement())
+  user_id    String
+  name       String
+  query_json String
+  created_at String @default(dbgenerated("CURRENT_TIMESTAMP::text"))
+
+  @@unique([user_id, name])
+  @@map("saved_searches")
+}
+
+model VehicleFavorite {
+  user_id    String
+  vehicle_id Int
+  created_at String  @default(dbgenerated("CURRENT_TIMESTAMP::text"))
+  vehicle    Vehicle @relation(fields: [vehicle_id], references: [id], onDelete: Cascade)
+
+  @@id([user_id, vehicle_id])
+  @@map("vehicle_favorites")
+}
+
+model StaffAccount {
+  id         Int     @id @default(autoincrement())
+  email      String  @unique
+  user_id    String?
+  full_name  String?
+  role       String  @default("sales")
+  is_active  Int     @default(1)
+  created_by String?
+  created_at String  @default(dbgenerated("CURRENT_TIMESTAMP::text"))
+  updated_at String  @default(dbgenerated("CURRENT_TIMESTAMP::text"))
+
+  @@map("staff_accounts")
+}
+
+model DealershipSetting {
+  id            Int    @id @default(1)
+  settings_json String
+  updated_by    String
+  updated_at    String @default(dbgenerated("CURRENT_TIMESTAMP::text"))
+
+  @@map("dealership_settings")
+}

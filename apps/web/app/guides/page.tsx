@@ -1,4 +1,4 @@
-import { ArrowRight, BadgeCheck, Banknote, FileCheck2, Gauge, ShieldCheck } from "lucide-react"
+import { ArrowRight, BadgeCheck, Banknote, Calculator, FileCheck2, Gauge, ShieldCheck } from "lucide-react"
 import Link from "next/link"
 import { SiteFooter } from "@/components/site-footer"
 import { SiteHeader } from "@/components/site-header"
@@ -38,6 +38,18 @@ const guides = [
       "For bank transfer, MTN MoMo or Airtel Money, double-check the recipient before confirming.",
       "Never share a PIN, password or one-time code with a seller or intermediary.",
       "Keep proof of payment and wait for confirmation of funds and documents before handover.",
+    ],
+  },
+  {
+    id: "import-tax",
+    icon: Calculator,
+    title: "Uganda import taxes and landed cost",
+    intro: "An overseas price is only one part of the cost of importing a vehicle. Use a transparent estimate, then confirm the assessment with URA and your clearing agent.",
+    points: [
+      "Build CIF from the vehicle value at origin, international freight and insurance.",
+      "Check the manufacture date against Uganda's current age restriction and environmental-levy bands.",
+      "Confirm the tariff classification, excise, exemptions and VAT treatment for the exact vehicle.",
+      "Budget separately for port handling, registration, insurance, repairs and delivery.",
     ],
   },
   {
@@ -88,7 +100,7 @@ export default function GuidesPage() {
       <section className="bg-[#eee8ef] py-12">
         <div className="mx-auto flex max-w-[1000px] flex-col gap-5 px-5 sm:flex-row sm:items-center sm:justify-between lg:px-8">
           <div><h2 className="font-serif text-3xl">Ready to explore?</h2><p className="mt-2 text-sm text-[#716977]">Compare cars, or talk through a trade-in or finance question.</p></div>
-          <div className="flex flex-wrap gap-3"><Link href="/inventory" className="rounded-full bg-[#171219] px-5 py-3 text-sm font-bold text-white">Browse cars</Link><Link href="/finance" className="inline-flex items-center gap-2 rounded-full border border-[#bcaebe] px-5 py-3 text-sm font-bold">Finance options <ArrowRight size={15} /></Link></div>
+          <div className="flex flex-wrap gap-3"><Link href="/inventory" className="rounded-full bg-[#171219] px-5 py-3 text-sm font-bold text-white">Browse cars</Link><Link href="/import-tax-calculator" className="inline-flex items-center gap-2 rounded-full border border-[#bcaebe] px-5 py-3 text-sm font-bold">Import tax calculator <ArrowRight size={15} /></Link><Link href="/finance" className="inline-flex items-center gap-2 rounded-full border border-[#bcaebe] px-5 py-3 text-sm font-bold">Finance options <ArrowRight size={15} /></Link></div>
         </div>
       </section>
       <SiteFooter />
